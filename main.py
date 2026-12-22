@@ -28,6 +28,8 @@ def output_dir():
 
 
 def main():
+    # Guard the spec: one line, at most 100 characters, no newline.
+    assert len(LINE) <= 100 and "\n" not in LINE
     directory = output_dir()
     os.makedirs(directory, exist_ok=True)
     path = os.path.join(directory, "entry.txt")
